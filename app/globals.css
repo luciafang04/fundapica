@@ -1,0 +1,124 @@
+@import "tailwindcss";
+
+:root {
+  --background-odd: #ededed;
+  --background-even: #ede1f2;
+  --text-color: #171717;
+  --nav-background: rgb(237 237 237 / 88%);
+  --nav-border: rgb(23 23 23 / 12%);
+  --switch-track: #d6d6d6;
+  --switch-knob: #ffffff;
+}
+
+:root[data-theme="dark"] {
+  --background-odd: #404040;
+  --background-even: #876078;
+  --text-color: #f1f1f1;
+  --nav-background: rgb(64 64 64 / 88%);
+  --nav-border: rgb(241 241 241 / 16%);
+  --switch-track: #876078;
+  --switch-knob: #f1f1f1;
+}
+
+@theme inline {
+  --color-background: var(--background-odd);
+  --color-foreground: var(--text-color);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  color: var(--text-color);
+  font-family: Arial, Helvetica, sans-serif;
+  overflow-x: hidden;
+}
+
+.section-screen {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.section-screen h2 {
+  margin: 0;
+  font-size: clamp(2rem, 5vw, 4rem);
+  font-weight: 700;
+  color: var(--text-color);
+}
+
+.section-1,
+.section-3,
+.section-5 {
+  background: var(--background-odd);
+}
+
+.section-2,
+.section-4,
+.section-6 {
+  background: var(--background-even);
+}
+
+.theme-nav {
+  position: fixed;
+  top: 1rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  width: min(92vw, 560px);
+  height: 56px;
+  padding: 0 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border: 1px solid var(--nav-border);
+  border-radius: 999px;
+  background: var(--nav-background);
+  backdrop-filter: blur(8px);
+}
+
+.theme-nav__title {
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.theme-switch {
+  display: inline-flex;
+  cursor: pointer;
+}
+
+.theme-switch input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.theme-switch__track {
+  width: 52px;
+  height: 30px;
+  border-radius: 999px;
+  background: var(--switch-track);
+  padding: 3px;
+  display: inline-flex;
+  align-items: center;
+  transition: background 0.2s ease;
+}
+
+.theme-switch__knob {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--switch-knob);
+  transition: transform 0.2s ease;
+}
+
+.theme-switch input:checked + .theme-switch__track .theme-switch__knob {
+  transform: translateX(22px);
+}
